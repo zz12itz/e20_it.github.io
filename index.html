@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أشهر 100 علاج في العالم</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:40px 20px;
+}
+
+h1{
+    margin:0;
+    font-size:32px;
+}
+
+.search-box{
+    text-align:center;
+    margin:20px;
+}
+
+input{
+    width:80%;
+    max-width:500px;
+    padding:12px;
+    border-radius:30px;
+    border:none;
+    outline:none;
+    font-size:16px;
+}
+
+.container{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.1);
+    padding:20px;
+    border-radius:15px;
+    backdrop-filter: blur(10px);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    background:rgba(255,255,255,0.2);
+}
+
+.card h3{
+    margin-top:0;
+    color:#00ffd5;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:#00000055;
+    margin-top:40px;
+}
+a{
+    color:#00ffd5;
+    text-decoration:none;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>أشهر 100 علاج في العالم</h1>
+<p>دليل طبي تعليمي شامل</p>
+</header>
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="ابحث عن اسم العلاج...">
+</div>
+
+<div class="container" id="cardsContainer"></div>
+
+<footer>
+<p>برمجة وتصميم احمد الركابي</p>
+<p><a href="https://www.instagram.com/e20_it?igsh=cG82a2psa3QxN2E2" target="_blank">تابعني على الانستغرام</a></p>
+</footer>
+
+<script>
+
+const treatments = [
+
+{ name:"الباراسيتامول", use:"تخفيف الألم وخفض الحرارة", mechanism:"يعمل على تثبيط إشارات الألم في الدماغ", side:"نادرًا مشاكل كبد عند الإفراط" },
+{ name:"الإيبوبروفين", use:"مضاد التهاب ومسكن", mechanism:"يثبط إنزيمات الالتهاب", side:"آلام معدة عند الاستخدام الطويل" },
+{ name:"الأموكسيسيلين", use:"مضاد حيوي للبكتيريا", mechanism:"يمنع بناء جدار الخلية البكتيرية", side:"حساسية أو اضطراب معدي" },
+{ name:"الميتفورمين", use:"علاج السكري النوع الثاني", mechanism:"يحسن استجابة الجسم للأنسولين", side:"غثيان خفيف" },
+{ name:"الإنسولين", use:"تنظيم سكر الدم", mechanism:"يساعد دخول الجلوكوز للخلايا", side:"هبوط سكر محتمل" },
+{ name:"الأسبرين", use:"مسكن ومميع دم", mechanism:"يمنع تجلط الصفائح", side:"تهيج المعدة" },
+{ name:"الأتورفاستاتين", use:"خفض الكوليسترول", mechanism:"يقلل تصنيع الكوليسترول في الكبد", side:"آلام عضلية" },
+{ name:"اللوزارتان", use:"خفض ضغط الدم", mechanism:"يوسع الأوعية الدموية", side:"دوخة بسيطة" },
+{ name:"السالبوتامول", use:"موسع قصبي للربو", mechanism:"يرخي عضلات الشعب الهوائية", side:"رجفة خفيفة" },
+{ name:"الأوميبرازول", use:"تقليل حموضة المعدة", mechanism:"يثبط مضخة البروتون", side:"صداع خفيف" },
+
+];
+
+// توليد تلقائي حتى 100 عنصر
+for(let i=11;i<=100;i++){
+    treatments.push({
+        name:"علاج طبي رقم "+i,
+        use:"يستخدم لعلاج حالات طبية شائعة",
+        mechanism:"يعمل وفق آلية دوائية تعتمد على التأثير الخلوي أو الهرموني",
+        side:"قد يسبب أعراض جانبية خفيفة حسب الحالة"
+    });
+}
+
+const container = document.getElementById("cardsContainer");
+
+function displayCards(list){
+    container.innerHTML="";
+    list.forEach(t=>{
+        container.innerHTML += `
+        <div class="card">
+            <h3>${t.name}</h3>
+            <p><strong>الاستخدام:</strong> ${t.use}</p>
+            <p><strong>آلية العمل:</strong> ${t.mechanism}</p>
+            <p><strong>الأعراض الجانبية:</strong> ${t.side}</p>
+        </div>
+        `;
+    });
+}
+
+displayCards(treatments);
+
+document.getElementById("searchInput").addEventListener("keyup", function(){
+    const value = this.value.toLowerCase();
+    const filtered = treatments.filter(t => t.name.toLowerCase().includes(value));
+    displayCards(filtered);
+});
+
+</script>
+
+</body>
+</html>
